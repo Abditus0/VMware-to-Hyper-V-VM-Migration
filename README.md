@@ -8,7 +8,7 @@ The reason I'm writing this is that 90% of guides stop at "import the disk and s
 
 ### Step 1: Convert the VMDK to VHDX
 
-Make sure the VMware VM is powered off first. A live conversion of a running disk is asking for corruption.
+Make sure the VMware VM is powered off first. A live conversion of a running disk is going to corruption it.
 
 Open StarWind V2V Converter (free, no licensing nonsense). Pick "Local file" as the source location, then point it at the main VMDK file inside the VMware VM folder. If the VM has multiple VMDKs, you want the main one with the OS, not the snapshot deltas.
 
