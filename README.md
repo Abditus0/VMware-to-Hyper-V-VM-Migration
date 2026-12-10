@@ -54,7 +54,7 @@ The VM is running but it's not done.
 
 ## Problems I had to solve
 
-**BitLocker locking the drive after migration.** This is the big one. When a Windows machine moves between hypervisors, the hardware fingerprint changes (different motherboard, different TPM, different firmware). BitLocker sees a hardware change and locks the drive on next boot. If you don't have the recovery key, you're done. The drive is encrypted and there's no way back.
+**BitLocker locking the drive after migration.** When a Windows machine moves between hypervisors, the hardware fingerprint changes (different motherboard, different TPM, different firmware). BitLocker sees a hardware change and locks the drive on next boot. If you don't have the recovery key, you're done. The drive is encrypted and there's no way back.
 
 The trick I learned the hard way is to attach the converted VHDX to a brand new Hyper-V VM, not an existing one. Reusing an existing VM keeps old hardware definitions around that confuse the boot process and trigger BitLocker about 90% of the time. A fresh VM with the converted disk as its first and only disk avoids the trigger far more often. Not always, but enough that this should be the default approach.
 
